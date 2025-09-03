@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="loginstyle.css">
+    <title>Login</title>
+</head>
+<body>
+    <!-- style="background-color: rgb(231, 204, 212);" -->
+    <nav class="navbar">
+      Chat Application
+    </nav>
+    <form id="loginform">
+        <h3>Login Form</h3>
+        <input type="text" id="username" placeholder="Enter Your Username or Email:" required>
+        <input type="password" id="password" placeholder="Enter Your Password:" required>
+        <button type="submit">Login</button>
+    </form>
+
+
+    <script>
+        async function getCookie(name){
+
+    return  document.cookie
+    .split(';')
+    .find(cookie=> cookie.startsWith(name+'='))
+    ?.split('=')[1] || null;
+}
+    </script>
+
+    <script>
+        document.getElementById('loginform').addEventListener('submit', async function(e){
+            e.preventDefault();
+
+            const username=document.getElementById('username').value;
+            const password=document.getElementById('password').value;
+            const csrftoken=getCookie('csrftoken')
+
+            try{
+                const response= await fetch('http://127.0.0.1:8000/login/',{
+                    method:"POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "X-CSRFToken": csrftoken
+                    },
+                    credentials:"include",
+                    body : JSON.stringify({
+                        "username": username,
+                        "password": password
+                    })
+                })
+                const data = await response.json()
+                if(response.ok){
+                window.open('http://127.0.0.1:5500/Templates/index.html')
+            }
+                return({
+                    "Message": "Login Successfully!"
+                });
+
+            }catch(error){
+                return ({"Error" : "There is Error in Code" ,error});
+            }
+        })
+    </script>
+    <footer class="chat-footer">
+        @ 2025 Chat Application | Built by Samiya
+    </footer>
+</body>
+</html> 
+
+
+
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+</head>
+<body style="background-color: rgb(231, 204, 212);">
+    <form id="loginform">
+        <h2>Login Form</h2>
+        <input type="text" id="username" placeholder="Enter Your Username or Email" required>
+        <input type="password" id="password" placeholder="Enter Your Password" required>
+        <button type="submit">Login</button>
+    </form>
+
+    <!-- message area -->
+    <p id="message" style="font-weight: bold;"></p>
+
+    <script>
+        // function to get CSRF token from cookies
+        function getCookie(name){
+            return document.cookie
+                .split(';')
+                .find(cookie => cookie.trim().startsWith(name + '='))?.split('=')[1] || null;
+        }
+
+        document.getElementById('loginform').addEventListener('submit', async function(e){
+            e.preventDefault();
+
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const csrftoken = getCookie('csrftoken');
+
+            try {
+                const response = await fetch('http://127.0.0.1:8000/login/', {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "X-CSRFToken": csrftoken
+                    },
+                    credentials: "include",
+                    body: JSON.stringify({
+                        "username": username,
+                        "password": password
+                    })
+                });
+
+                const data = await response.json();
+                const messageEl = document.getElementById("message");
+
+                if(response.ok){
+                    messageEl.style.color = "green";
+                    messageEl.innerText = "✅ Login Successful! Redirecting...";
+
+                    // redirect in same tab after 1.5 sec
+                    setTimeout(() => {
+                        window.location.href = "http://127.0.0.1:5500/Templates/index.html";
+                    }, 1500);
+                } else {
+                    messageEl.style.color = "red";
+                    messageEl.innerText = data.error || "❌ Invalid credentials!";
+                }
+
+            } catch (error) {
+                document.getElementById("message").style.color = "red";
+                document.getElementById("message").innerText = "⚠️ Server Error!";
+            }
+        });
+    </script>
+</body>
+</html> -->
+
